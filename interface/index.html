@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=no"
+    />
+    <title>InSENSUS</title>
+    <link rel="stylesheet" href="styles/style.css" />
+    <script src="lib/osc.min.js" defer></script>
+    <script src="scripts/app.js" defer></script>
+  </head>
+  <body>
+    <audio src="assets/audio/intro.mp3" autoplay loop></audio>
+    <h1>InSENSUS</h1>
+    <p id="status">Connexion en cours…</p>
+    <div class="buttons">
+      <button
+        type="button"
+        id="btn-fragmentation"
+        onclick="window.location.href = 'fragmentation.html'"
+      >
+        Fragmentation
+      </button>
+      <button
+        type="button"
+        id="btn-particules"
+        onclick="window.location.href = 'particules.html'"
+      >
+        Particules
+      </button>
+      <button type="button" id="btn-reset" onclick="envoyerReset()">
+        Recommencer
+      </button>
+      <button
+        type="button"
+        id="btn-veille"
+        onclick="window.location.href = 'veille.html'"
+      >
+        Veille
+      </button>
+    </div>
+
+    <footer>InSENSUS</footer>
+
+    <!-- Minuterie de veille  -->
+    <script>
+      const DELAI_VEILLE = 60 * 1000;
+      let minuterie = setTimeout(
+        () => (window.location.href = "veille.html"),
+        DELAI_VEILLE,
+      );
+
+      function reinitialiserMinuterie() {
+        clearTimeout(minuterie);
+        minuterie = setTimeout(
+          () => (window.location.href = "veille.html"),
+          DELAI_VEILLE,
+        );
+      }
+
+      ["click", "touchstart", "keydown"].forEach((evt) =>
+        document.addEventListener(evt, reinitialiserMinuterie),
+      );
+    </script>
+  </body>
+</html>

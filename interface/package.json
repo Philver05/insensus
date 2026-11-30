@@ -1,0 +1,12 @@
+{
+  "name": "insensus-interface",
+  "private": true,
+  "description": "Interface tablette d'InSensus : choisit la station et la transmet à TouchDesigner par OSC.",
+  "scripts": {
+    "start": "node scripts/bridge.js"
+  },
+  "dependencies": {
+    "osc-js": "^2.4.1",
+    "ws": "^8.16.0"
+  }
+}

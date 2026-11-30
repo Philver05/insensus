@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Particules — InSENSUS</title>
+    <link rel="stylesheet" href="styles/particules.css" />
+    <script src="lib/osc.min.js"></script>
+    <script src="scripts/station.js"></script>
+  </head>
+
+  <body>
+    <main class="container">
+      <h1>Particules</h1>
+      <video
+        class="video"
+        src="assets/videos/hand.mp4"
+        autoplay
+        loop
+        muted
+      ></video>
+
+      <!-- Instructions -->
+      <p class="intro">
+        Placez votre main devant le capteur et bougez-la lentement.
+      </p>
+      <p class="text">Laissez les particules réagir à vos mouvements.</p>
+
+      <button
+        type="button"
+        id="btn-commencer"
+        class="commencer"
+        onclick="commencerStation(3)"
+        disabled
+      >
+        Commencer l'expérience
+      </button>
+
+      <button type="button" class="retour" onclick="retourMenu()">
+        Retour
+      </button>
+    </main>
+  </body>
+</html>

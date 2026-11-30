@@ -1,0 +1,9 @@
+node_modules/
+.DS_Store
+.claude/
+# Sauvegardes automatiques de TouchDesigner
+Backup/
+*.toe.bkp*
+*.toe.dir/
+*.toe.toc
+CrashAutoSave*

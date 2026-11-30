@@ -1,0 +1,55 @@
+InSENSUS - Notes de projet
+
+STRUCTURE DU PROJET
+
+  index.html              page web ouverte sur les téléphones/tablettes
+  scripts/app.js          code côté client (connexion OSC, boutons)
+  scripts/bridge.js       serveur Node.js qui relie les appareils à TouchDesigner
+  styles/style.css        apparence de l'interface
+  lib/osc.min.js          bibliothèque OSC pour le navigateur
+  touchdesigner/          fichier de référence pour configurer TD
+
+
+DÉMARRAGE (connexion Wi-Fi normale)
+
+1. Trouver l'IP de l'ordinateur
+   Ouvrir cmd et taper : ipconfig
+   Chercher "Adresse IPv4" sous la carte Wi-Fi
+
+2. Lancer le serveur dans le terminal VS Code
+   node scripts/bridge.js
+   L'URL à utiliser s'affiche automatiquement dans le terminal
+
+3. Sur les téléphones/tablettes, ouvrir le navigateur et taper l'URL affichée
+   exemple : http://10.1.56.112:3000
+
+
+DÉMARRAGE (ordinateur branché par câble, pas de Wi-Fi)
+
+Si l'ordi est connecté uniquement par câble Ethernet, la tablette ne peut pas
+le rejoindre directement. Solution : créer un point d'accès Wi-Fi depuis Windows.
+
+1. Aller dans Paramètres Windows → Réseau → Point d'accès mobile
+2. Activer le point d'accès (il utilise la connexion câble pour partager internet)
+3. Noter le nom du réseau et le mot de passe affichés
+4. Connecter la tablette à ce réseau Wi-Fi
+5. Dans cmd, taper ipconfig et trouver l'IP sous "Carte réseau sans fil Point d'accès"
+   (généralement 192.168.137.1)
+6. Lancer le bridge : node scripts/bridge.js
+7. Sur la tablette, ouvrir : http://192.168.137.1:3000
+
+
+TOUCHDESIGNER
+
+  OSC In CHOP, port 9000
+  Select CHOP connecté à oscin1
+  Switch TOP avec l'expression : op('select1')['insensus/station']
+  Index 0 = menu, 1 = Germinal, 2 = Fragmentation, 3 = Particules dansantes
+
+
+VALEURS OSC
+
+  /insensus/station 0   retour au menu
+  /insensus/station 1   Germinal
+  /insensus/station 2   Fragmentation
+  /insensus/station 3   Particules dansantes

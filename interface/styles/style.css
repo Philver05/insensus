@@ -1,0 +1,144 @@
+/* InSENSUS — style.css */
+/* Styles du menu principal */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Les éléments de contenu passent au-dessus du fond animé */
+h1,
+#status,
+.buttons,
+footer {
+  position: relative;
+  z-index: 2;
+}
+
+/* Fond sombre centré */
+body {
+  background: #050505;
+  color: #e9dcd0;
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  min-height: 100vh;
+  min-height: 100dvh; 
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  padding: 24px;
+  gap: 20px;
+
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Animation de fond en gradient */
+body::before {
+  content: "";
+  position: fixed; 
+  inset: -50%;
+  z-index: 0;
+
+  background: radial-gradient(circle at 30% 40%, #000000 0%, transparent 60%),
+              radial-gradient(circle at 70% 60%, #1a1a1a 0%, transparent 60%),
+              linear-gradient(120deg, #000000, #bdbdbd, #000000);
+
+  animation: moveGradient 12s ease-in-out infinite alternate;
+  filter: blur(60px);
+  will-change: transform;
+}
+
+@keyframes moveGradient {
+  0%   { transform: translate(0%, 0%) scale(1); }
+  100% { transform: translate(-10%, 10%) scale(1.2); }
+}
+
+/* Indicateur de connexion OSC */
+#status {
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  color: #838383;
+  text-align: center;
+  min-height: 1.2em;
+}
+
+#status.connected { color: #b0b6b2; }
+#status.error     { color: #c29494; }
+
+/* Colonne de boutons */
+.buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  max-width: 340px;
+}
+
+/* Style commun à tous les boutons */
+button {
+  width: 100%;
+  padding: 28px 16px;
+  border: 1px solid #333;
+  border-radius: 2px;
+  background: #111;
+  color: #fff;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    border-color 0.15s,
+    transform 0.1s;
+}
+
+button:active       { transform: scale(0.97); }
+button.active       { border-color: currentColor; }
+
+/* Couleur et état actif par station */
+#btn-fragmentation        { color: #adabb4; }
+#btn-fragmentation.active { background: #37343d; border-color: #5b5769; }
+
+#btn-particules        { color: #b48585; }
+#btn-particules.active { background: #2b2323; border-color: #584e4e; }
+
+/* Boutons secondaires (reset et veille) */
+#btn-reset,
+#btn-veille {
+  border-style: dashed;
+  font-size: 0.8rem;
+  padding: 16px;
+}
+
+#btn-reset  { color: #dfd4cb; }
+#btn-veille { color: #666; }
+
+#btn-reset:active,
+#btn-veille:active { background: #1a1a1a; }
+
+/* Pied de page */
+footer {
+  font-size: 0.7rem;
+  color: #a39b97;
+  text-align: center;
+  letter-spacing: 0.05em;
+}
+
+/* iPad Air et grandes tablettes (768px+) */
+@media (min-width: 768px) {
+  .buttons { max-width: 440px; gap: 20px; }
+  button   { padding: 32px 16px; font-size: 1.05rem; }
+  #btn-reset,
+  #btn-veille { padding: 18px; }
+}
+
+/* Desktop (1024px+) */
+@media (min-width: 1024px) {
+  .buttons { max-width: 480px; }
+}

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Veille — InSENSUS</title>
+    <link rel="stylesheet" href="styles/veille.css" />
+  </head>
+
+  <body>
+    <!-- Vidéo plein écran en boucle -->
+    <video
+      src="assets/videos/veille.mp4"
+      autoplay
+      loop
+      muted
+      playsinline
+    ></video>
+
+    <!-- Audio d'ambiance en boucle -->
+    <audio src="assets/audio/intro.mp3" autoplay loop></audio>
+
+    <!-- Retour au menu sur clic -->
+    <script>
+      function reveil() {
+        window.location.href = "index.html";
+      }
+
+      document.addEventListener("click", reveil);
+      document.addEventListener("touchstart", reveil);
+      document.addEventListener("keydown", reveil);
+    </script>
+  </body>
+</html>

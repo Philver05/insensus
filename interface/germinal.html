@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Germinal — InSENSUS</title>
+    <link rel="stylesheet" href="styles/germinal.css" />
+    <script src="lib/osc.min.js"></script>
+    <script src="scripts/station.js"></script>
+  </head>
+
+  <body>
+    <main class="container">
+      <h1>GERMINAL</h1>
+
+      <!-- Vidéo tutoriel -->
+      <video
+        class="video"
+        src="assets/videos/germinal_tuto.mp4"
+        autoplay
+        loop
+        muted
+        playsinline
+      ></video>
+
+      <!-- Instructions -->
+      <p class="intro">
+        Saisissez le crayon et posez la pointe sur la tablette graphique.
+      </p>
+      <p class="text">Dessinez librement.</p>
+
+      <!-- Bouton  envoie la station 1 à TouchDesigner -->
+      <button
+        type="button"
+        id="btn-commencer"
+        class="commencer"
+        onclick="commencerStation(1)"
+        disabled
+      >
+        Commencer l'expérience
+      </button>
+
+      <!-- Retour au menu  -->
+      <button type="button" class="retour" onclick="retourMenu()">
+        Retour
+      </button>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,206 @@
+/* InSENSUS — germinal.css */
+/* Styles de la station Germinal — dessin sur tablette graphique */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Fond sombre centré */
+body {
+  background: #050505;
+  color: #e9dcd0;
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  min-height: 100vh;
+  min-height: 100dvh;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 32px 24px;
+
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Animation de fond en gradient */
+body::before {
+  content: "";
+  position: fixed;
+  inset: -50%;
+  z-index: 0;
+
+  background:
+    radial-gradient(circle at 30% 40%, #000000 0%, transparent 60%),
+    radial-gradient(circle at 70% 60%, #1a1a1a 0%, transparent 60%),
+    linear-gradient(120deg, #000000, #bdbdbd, #000000);
+
+  animation: moveGradient 14s ease-in-out infinite alternate;
+  filter: blur(70px);
+  will-change: transform;
+}
+
+@keyframes moveGradient {
+  0% {
+    transform: translate(0%, 0%) scale(1);
+  }
+  100% {
+    transform: translate(-10%, 10%) scale(1.2);
+  }
+}
+
+/* Contenu centré, empilé en colonne */
+.container {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 560px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  text-align: center;
+}
+
+/* Titre de la station */
+h1 {
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  font-weight: 300;
+  letter-spacing: 0.1em;
+  text-align: center;
+  width: calc(100vw - 48px);
+}
+
+/* Vidéo tutoriel — s'adapte à la largeur du container */
+.video {
+  width: 100%;
+  max-height: 45vh;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid rgba(230, 223, 216, 0.15);
+  display: block;
+}
+
+/* Texte d'introduction */
+.intro {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: #bfb6b0;
+}
+
+/* Texte secondaire */
+.text {
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: #8f8883;
+}
+
+/* Bouton principal — démarrage de l'expérience */
+.commencer {
+  width: 100%;
+  padding: 22px 10px;
+  border: 1px solid #e9dcd0;
+  border-radius: 2px;
+  background: transparent;
+  color: #e9dcd0;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    border-color 0.15s;
+}
+
+/* Désactivé en attendant la connexion OSC */
+.commencer:disabled {
+  opacity: 0.25;
+  cursor: default;
+  border-color: #555;
+  color: #555;
+}
+
+.commencer:not(:disabled):hover {
+  background: rgba(233, 220, 208, 0.08);
+}
+
+/* Bouton retour */
+.retour {
+  width: 100%;
+  padding: 18px 10px;
+  border: 1px solid #333;
+  border-radius: 2px;
+  background: #111;
+  color: #888;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    border-color 0.15s,
+    color 0.15s;
+}
+
+.retour:hover {
+  color: #fff;
+  border-color: #777;
+}
+
+/* Mobile */
+@media (max-width: 599px) {
+  .container {
+    gap: 16px;
+  }
+  h1 {
+    letter-spacing: 0.2em;
+  }
+  .video {
+    max-height: 35vh;
+    border-radius: 6px;
+  }
+  .intro {
+    font-size: 1rem;
+  }
+  .text {
+    font-size: 0.85rem;
+  }
+  .commencer {
+    font-size: 0.9rem;
+    padding: 20px 10px;
+  }
+}
+
+/* iPad Air portrait (768px–1023px) */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .container {
+    max-width: 680px;
+    gap: 28px;
+  }
+  .video {
+    max-height: 42vh;
+  }
+  .commencer {
+    padding: 26px 10px;
+    font-size: 1.05rem;
+  }
+  .retour {
+    padding: 22px 10px;
+  }
+}
+
+/* iPad Air paysage / desktop (1024px+) */
+@media (min-width: 1024px) {
+  .container {
+    max-width: 720px;
+  }
+  .video {
+    max-height: 50vh;
+  }
+}

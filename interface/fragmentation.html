@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fragmentation — InSENSUS</title>
+    <link rel="stylesheet" href="styles/fragmentation.css" />
+    <script src="lib/osc.min.js"></script>
+    <script src="scripts/station.js"></script>
+  </head>
+
+  <body>
+    <main class="container">
+      <h1>FRAGMENTATION</h1>
+      <p class="intro">
+        Déplacez vous dans la salle jusqu'à ce que la caméra détecte votre
+        mouvement.
+      </p>
+      <p class="text">
+        Suivez le carré de repère ci-dessous à vos pieds pour plus de précision.
+      </p>
+
+      <div class="visuel"></div>
+
+      <!-- Bouton envoie la station 2 à TouchDesigner -->
+      <button
+        type="button"
+        id="btn-commencer"
+        class="commencer"
+        onclick="commencerStation(2)"
+        disabled
+      >
+        Commencer l'expérience
+      </button>
+
+      <!-- Retour au menu -->
+      <button type="button" class="retour" onclick="retourMenu()">
+        Retour
+      </button>
+    </main>
+  </body>
+</html>
